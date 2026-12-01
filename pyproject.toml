@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qhistory"
+version = "1.0.0"
+dependencies = [
+  "pydantic",
+]
+requires-python = ">=3.13.5"
+authors = [
+  {name = "Théo Bori", email = "theobori@disroot.org"}
+]
+maintainers = [
+  {name = "Théo Bori", email = "theobori@disroot.org"}
+]
+description = ""
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python"
+]
+
+[project.scripts]
+qhistory = "qhistory.cli:cli_qhistory"
+
+[project.urls]
+Homepage = "https://github.com/theobori/qhistory"
+Documentation = "https://github.com/theobori/qhistory"
+Repository = "https://github.com/theobori/qhistory"
