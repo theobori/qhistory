@@ -7,6 +7,7 @@ name = "qhistory"
 version = "1.0.0"
 dependencies = [
   "pydantic",
+  "loguru",
 ]
 requires-python = ">=3.13.5"
 authors = [

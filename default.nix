@@ -3,6 +3,7 @@
   buildPythonPackage,
   hatch,
   pydantic,
+  loguru,
 }:
 buildPythonPackage {
   pname = "qhistory";
@@ -17,12 +18,12 @@ buildPythonPackage {
 
   dependencies = [
     pydantic
+    loguru
   ];
 
   pythonImportsCheck = [ "qhistory" ];
 
   meta = {
-    description = "";
     homepage = "https://github.com/theobori/qhistory";
     license = lib.licenses.mit;
   };
