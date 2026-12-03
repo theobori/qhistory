@@ -1,6 +1,6 @@
 # My opinionated Quake 1 history tool
 
-[![build badge](https://github.com/theobori/qhistory/actions/workflows/deploy.yml/badge.svg)](https://github.com/theobori/qhistory/actions/workflows/build.yml)
+[![build badge](https://github.com/theobori/qhistory/actions/workflows/build.yml/badge.svg)](https://github.com/theobori/qhistory/actions/workflows/build.yml)
 
 [![built with nix](https://builtwithnix.org/badge.svg)](https://builtwithnix.org)
 
