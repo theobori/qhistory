@@ -4,7 +4,7 @@ import os
 import json
 
 from pathlib import Path
-from typing import Set
+from typing import List
 
 from pydantic import BaseModel, NonNegativeInt, ValidationError
 from loguru import logger
@@ -38,12 +38,66 @@ class Record(BaseModel):
     def __hash__(self) -> int:
         return hash(self.timestamp)
 
+    def xml(self) -> str:
+        """Returns a XML representation of the model.
+
+        Returns:
+            str: The XML representation.
+        """
+
+        lines = []
+
+        lines.append("<record>")
+        lines.append(f"  <killed_monsters>{self.killed_monsters}</killed_monsters>")
+        lines.append(f"  <total_monsters>{self.total_monsters}</total_monsters>")
+        lines.append(f"  <found_secrets>{self.found_secrets}</found_secrets>")
+        lines.append(f"  <total_secrets>{self.total_secrets}</total_secrets>")
+        lines.append(f"  <mapname>{self.mapname}</mapname>")
+        lines.append(f"  <levelname>{self.levelname}</levelname>")
+        lines.append(f"  <gamename>{self.gamename}</gamename>")
+        lines.append(f"  <map_time>{self.map_time}</map_time>")
+        lines.append(f"  <current_skill>{self.current_skill}</current_skill>")
+        lines.append(f"  <demoname>{self.demoname}</demoname>")
+        lines.append(f"  <timestamp>{self.timestamp}</timestamp>")
+        lines.append(
+            f"  <engine_name_and_ver>{self.engine_name_and_ver}</engine_name_and_ver>"
+        )
+        lines.append(f"  <statistics_ver>{self.statistics_ver}</statistics_ver>")
+        lines.append(f"  <is_completed>{self.is_completed}</is_completed>")
+        lines.append(
+            f"  <is_automatically_produced>{self.is_automatically_produced}</is_automatically_produced>"
+        )
+        lines.append(f"  <deaths>{self.deaths}</deaths>")
+        lines.append(
+            f"  <inputs_counters_jump>{self.inputs_counters.jump}</inputs_counters_jump>"
+        )
+        lines.append(
+            f"  <inputs_counters_forward>{self.inputs_counters.forward}</inputs_counters_forward>"
+        )
+        lines.append(
+            f"  <inputs_counters_moveleft>{self.inputs_counters.moveleft}</inputs_counters_moveleft>"
+        )
+        lines.append(
+            f"  <inputs_counters_moveright>{self.inputs_counters.moveright}</inputs_counters_moveright>"
+        )
+        lines.append(
+            f"  <inputs_counters_back>{self.inputs_counters.back}</inputs_counters_back>"
+        )
+        lines.append(
+            f"  <inputs_counters_attack>{self.inputs_counters.attack}</inputs_counters_attack>"
+        )
+        lines.append("</record>")
+
+        ans = "\n".join(lines)
+
+        return ans
+
 
 def records_from_directory(
     source_directory: Path,
     strict_model_validation: bool = True,
     verbose: bool = False,
-) -> Set[Record]:
+) -> List[Record]:
     """_summary_
 
     Args:
@@ -55,10 +109,10 @@ def records_from_directory(
         e: _description_
 
     Returns:
-        Set[Record]: _description_
+        List[Record]: _description_
     """
 
-    ans: Set[Record] = set()
+    ans: List[Record] = []
 
     for root, _, files in os.walk(source_directory):
         for filename in files:
@@ -91,7 +145,7 @@ def records_from_directory(
                 record._demo_path = Path(root, record.demoname)
 
                 valid_json_objs_count += 1
-                ans.add(record)
+                ans.append(record)
 
             if verbose:
                 logger.info(f"Found {valid_json_objs_count} valid JSON objects.")

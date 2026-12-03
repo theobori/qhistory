@@ -10,7 +10,12 @@ from pathlib import Path
 from loguru import logger
 
 from qhistory.statistics import records_from_directory
-from qhistory.web import homepage_html_render, favicon_base64_write, font_base64_write
+from qhistory.web import (
+    homepage_html_render,
+    favicon_base64_write,
+    font_base64_write,
+    rss_create,
+)
 
 
 def cli_create_parser() -> ArgumentParser:
@@ -42,10 +47,16 @@ def cli_create_parser() -> ArgumentParser:
 
     parser.add_argument(
         "-t",
-        "--web-page-title",
+        "--title",
         required=False,
         type=str,
         default="qhistory",
+    )
+    parser.add_argument(
+        "--site-url",
+        required=False,
+        type=str,
+        default="http://localhost",
     )
 
     parser.add_argument(
@@ -74,6 +85,8 @@ def _cli_qhistory() -> None:
         if record.is_automatically_produced and record.is_completed
     ]
 
+    filtered_records.sort(key=lambda r: r.timestamp, reverse=True)
+
     logger.info("Copying the demo files.")
     for record in filtered_records:
         demo_source_path = record._demo_path
@@ -91,8 +104,7 @@ def _cli_qhistory() -> None:
     os.makedirs(namespace.destination_directory, exist_ok=True)
 
     logger.info(f"Rendering the homepage template.")
-    homepage_html = homepage_html_render(namespace.web_page_title, filtered_records)
-
+    homepage_html = homepage_html_render(namespace.title, filtered_records)
     homepage_path = namespace.destination_directory / "index.html"
     logger.info(f"Writing the homepage to '{homepage_path}'.")
     with open(homepage_path, "w") as f:
@@ -105,6 +117,13 @@ def _cli_qhistory() -> None:
     font_path = namespace.destination_directory / "q1.ttf"
     logger.info(f"Writing the Quake 1 font to '{font_path}'.")
     font_base64_write(font_path)
+
+    logger.info(f"Creating the RSS feed.")
+    rss = rss_create(filtered_records, namespace.title, namespace.site_url)
+    rss_path = namespace.destination_directory / "rss.xml"
+    logger.info(f"Writing the RSS feed to '{rss_path}'.")
+    with open(rss_path, "w") as f:
+        f.write(rss)
 
 
 def cli_qhistory() -> None:
