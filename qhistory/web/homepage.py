@@ -8,7 +8,6 @@ from typing import Set
 from qhistory.statistics.record import Record
 from qhistory.quake import skill_to_str
 
-
 HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
   <head>
