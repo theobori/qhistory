@@ -84,7 +84,7 @@ def records_from_directory(
                         raise e
                     else:
                         if verbose:
-                            logger.info(e)
+                            logger.warning(e)
 
                     continue
 
