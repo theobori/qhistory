@@ -14,5 +14,5 @@ def base64_write(destination_path: str, encoded_bytes: bytes, mode: str = "wb") 
 
     b = base64.decodebytes(encoded_bytes)
 
-    with open(destination_path, "wb") as f:
+    with open(destination_path, mode) as f:
         f.write(b)

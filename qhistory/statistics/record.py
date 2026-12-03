@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Set
 
 from pydantic import BaseModel, NonNegativeInt, ValidationError
+from loguru import logger
 
 from qhistory.statistics.inputs_couters import InputsCounters
 
@@ -39,13 +40,16 @@ class Record(BaseModel):
 
 
 def records_from_directory(
-    source_directory: Path, strict_model_validation: bool = True
+    source_directory: Path,
+    strict_model_validation: bool = True,
+    verbose: bool = False,
 ) -> Set[Record]:
     """_summary_
 
     Args:
         source_directory (Path): _description_
         strict_model_validation (bool, optional): _description_. Defaults to True.
+        verbose (bool, optional): _description_. Defaults to False.
 
     Raises:
         e: _description_
@@ -62,8 +66,14 @@ def records_from_directory(
                 continue
 
             filepath = Path(root, filename)
+
+            if verbose:
+                logger.info(f"Fetching records from the file '{filepath}'.")
+
             with open(filepath, "r") as f:
                 lst = json.load(f)
+
+            valid_json_objs_count = 0
 
             for obj in lst:
                 record: Record
@@ -72,10 +82,18 @@ def records_from_directory(
                 except ValidationError as e:
                     if strict_model_validation:
                         raise e
+                    else:
+                        if verbose:
+                            logger.info(e)
+
                     continue
 
                 record._demo_path = Path(root, record.demoname)
 
+                valid_json_objs_count += 1
                 ans.add(record)
+
+            if verbose:
+                logger.info(f"Found {valid_json_objs_count} valid JSON objects.")
 
     return ans

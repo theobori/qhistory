@@ -48,6 +48,12 @@ def cli_create_parser() -> ArgumentParser:
         default="qhistory",
     )
 
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action=BooleanOptionalAction,
+    )
+
     return parser
 
 
@@ -56,28 +62,49 @@ def _cli_qhistory() -> None:
     parser = cli_create_parser()
     namespace = parser.parse_args()
 
+    logger.info("Fetching the statistics records.")
     records = records_from_directory(
-        namespace.source_directory, namespace.strict_model_validation
+        namespace.source_directory, namespace.strict_model_validation, namespace.verbose
     )
 
-    # not creating a temporary directory by choice.
-    os.makedirs(namespace.destination_directory, exist_ok=True)
-    for record in records:
-        shutil.copyfile(
-            record._demo_path, namespace.destination_directory / record.demoname
-        )
-
+    logger.info(f"Filtering the fetched statistics records.")
     filtered_records = [
         record
         for record in records
         if record.is_automatically_produced and record.is_completed
     ]
+
+    logger.info("Copying the demo files.")
+    for record in filtered_records:
+        demo_source_path = record._demo_path
+        demo_destination_path = namespace.destination_directory / record.demoname
+
+        if namespace.verbose:
+            logger.info(
+                f"Copying file from '{demo_source_path}' to '{demo_destination_path}'."
+            )
+
+        shutil.copyfile(demo_source_path, demo_destination_path)
+
+    # not creating a temporary directory by choice.
+    logger.info(f"Creating the directory '{namespace.destination_directory}'.")
+    os.makedirs(namespace.destination_directory, exist_ok=True)
+
+    logger.info(f"Rendering the homepage template.")
     homepage_html = homepage_html_render(namespace.web_page_title, filtered_records)
-    with open(namespace.destination_directory / "index.html", "w") as f:
+
+    homepage_path = namespace.destination_directory / "index.html"
+    logger.info(f"Writing the homepage to '{homepage_path}'.")
+    with open(homepage_path, "w") as f:
         f.write(homepage_html)
 
-    favicon_base64_write(namespace.destination_directory / "favicon.ico")
-    font_base64_write(namespace.destination_directory / "q1.ttf")
+    favicon_path = namespace.destination_directory / "favicon.ico"
+    logger.info(f"Writing the favicon to '{favicon_path}'.")
+    favicon_base64_write(favicon_path)
+
+    font_path = namespace.destination_directory / "q1.ttf"
+    logger.info(f"Writing the Quake 1 font to '{font_path}'.")
+    font_base64_write(font_path)
 
 
 def cli_qhistory() -> None:
