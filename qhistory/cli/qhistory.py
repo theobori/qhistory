@@ -58,6 +58,12 @@ def cli_create_parser() -> ArgumentParser:
         type=str,
         default="http://localhost",
     )
+    parser.add_argument(
+        "--html-secondary-color",
+        required=False,
+        type=str,
+        default="red",
+    )
 
     parser.add_argument(
         "-v",
@@ -104,7 +110,9 @@ def _cli_qhistory() -> None:
     os.makedirs(namespace.destination_directory, exist_ok=True)
 
     logger.info(f"Rendering the homepage template.")
-    homepage_html = homepage_html_render(namespace.title, filtered_records)
+    homepage_html = homepage_html_render(
+        namespace.title, filtered_records, namespace.html_secondary_color
+    )
     homepage_path = namespace.destination_directory / "index.html"
     logger.info(f"Writing the homepage to '{homepage_path}'.")
     with open(homepage_path, "w") as f:

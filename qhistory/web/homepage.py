@@ -26,12 +26,17 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
         }
 
         body {
-          color: var(--color-fg);
-          background: var(--color-bg);
+          color: black;
+          background: white;
           max-width: 110ch;
           padding: 1em;
           margin: 1em auto;
           font-family: sans-serif;
+        }
+
+        a {
+          color: {{html_secondary_color}};
+          text-decoration: none;
         }
 
         h1 {
@@ -59,6 +64,8 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
         responsiveLayout:"hide",
         addRowPos:"top",
         movableColumns:true,
+        maxHeight:"700px",
+        //pagination:"local",
         initialSort:[
           {column:"date", dir:"desc"},
         ],
@@ -75,7 +82,11 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
           {title:"Map Name", field:"mapname", sorter:"string", headerFilter:true},
           {title:"Skill", field:"skill", sorter:"string", "width": 100, headerSort:false, headerFilter:true},
           {title:"Deaths", field:"deaths", sorter:"number", "width": 100},
-          {title:"Completion", field:"completion", sorter:"number", formatter:"progress"},
+          {title:"Completion", field:"completion", sorter:"number", formatter:"progress", formatterParams:{
+            color:["{{html_secondary_color}}"],
+            },
+            tooltip:function(e, cell, onRendered){return cell.getValue() + "%"}
+          },
         ]
     });
   </script>
@@ -83,7 +94,9 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
 </html>"""
 
 
-def homepage_html_render(title: str, records: List[Record]) -> str:
+def homepage_html_render(
+    title: str, records: List[Record], html_secondary_color: str
+) -> str:
     rows = []
 
     for record in records:
@@ -103,17 +116,26 @@ def homepage_html_render(title: str, records: List[Record]) -> str:
             "mapname": record.mapname,
             "skill": skill_str,
             "deaths": record.deaths,
-            "completion": (
-                (record.found_secrets + record.killed_monsters)
-                / (record.total_monsters + record.total_secrets)
-            )
-            * 100,
+            "completion": float(
+                "{:.2f}".format(
+                    (
+                        (record.found_secrets + record.killed_monsters)
+                        / (record.total_monsters + record.total_secrets)
+                    )
+                    * 100
+                )
+            ),
         }
 
         rows.append(row)
 
-    homepage_html = HOMEPAGE_HTML_TEMPLATE.replace("{{title}}", title).replace(
-        "{{tabledata}}", str(rows)
+    homepage_html = (
+        HOMEPAGE_HTML_TEMPLATE.replace("{{title}}", title)
+        .replace(
+            "{{tabledata}}",
+            str(rows),
+        )
+        .replace("{{html_secondary_color}}", html_secondary_color)
     )
 
     return homepage_html
