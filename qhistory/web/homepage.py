@@ -61,11 +61,13 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
     var table = new Tabulator("#qhistory-table", {
         data: tabledata,
         layout:"fitColumns",
+        paginationSize:10,
         responsiveLayout:"hide",
         addRowPos:"top",
         movableColumns:true,
-        maxHeight:"700px",
-        //pagination:"local",
+        //maxHeight:"700px",
+        pagination:"remote",
+        paginationCounter:"rows",
         initialSort:[
           {column:"date", dir:"desc"},
         ],
