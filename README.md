@@ -16,7 +16,7 @@ Below is the help message for the command-line tool.
 
 ```text
 usage: qhistory [-h] -s SOURCE_DIRECTORY -d DESTINATION_DIRECTORY [--strict-model-validation | --no-strict-model-validation] [-t TITLE]
-                [--site-url SITE_URL] [-v | --verbose | --no-verbose]
+                [--site-url SITE_URL] [--html-secondary-color HTML_SECONDARY_COLOR] [-v | --verbose | --no-verbose]
 
 options:
   -h, --help            show this help message and exit
@@ -25,6 +25,7 @@ options:
   --strict-model-validation, --no-strict-model-validation
   -t, --title TITLE
   --site-url SITE_URL
+  --html-secondary-color HTML_SECONDARY_COLOR
   -v, --verbose, --no-verbose
 ```
 
