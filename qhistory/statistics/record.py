@@ -31,6 +31,7 @@ class Record(BaseModel):
     is_completed: bool
     is_automatically_produced: bool
     deaths: NonNegativeInt
+    is_shotgun_start: bool
     inputs_counters: InputsCounters
 
     _demo_path: Path
@@ -68,6 +69,7 @@ class Record(BaseModel):
             f"  <is_automatically_produced>{self.is_automatically_produced}</is_automatically_produced>"
         )
         lines.append(f"  <deaths>{self.deaths}</deaths>")
+        lines.append(f"  <is_shotgun_start>{self.is_shotgun_start}</is_shotgun_start>")
         lines.append(
             f"  <inputs_counters_jump>{self.inputs_counters.jump}</inputs_counters_jump>"
         )

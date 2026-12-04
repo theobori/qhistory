@@ -42,6 +42,14 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
         h1 {
           font-family: q1, sans-serif;
         }
+
+        .tabulator-row .tabulator-cell .tabulator-tick {
+          fill: {{html_secondary_color}};
+        }
+
+        .tabulator-row .tabulator-cell .tabulator-cross {
+          fill: {{html_secondary_color}};
+        }
     </style>
   </head>
   <body>
@@ -78,16 +86,17 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
           {title:"Demo File", field:"demo_uri", formatter:"link", formatterParams:{
             label: "Download",
           }, headerSort:false},
-          {title:"Finish Datetime", field:"date", sorter:"string", "width":175},
-          {title:"Time", field:"time", sorter:"string", "width": 100},
-          {title:"Game Name", field:"gamename", sorter:"string", headerFilter:true},
-          {title:"Map Name", field:"mapname", sorter:"string", headerFilter:true},
-          {title:"Skill", field:"skill", sorter:"string", "width": 100, headerSort:false, headerFilter:true},
-          {title:"Deaths", field:"deaths", sorter:"number", "width": 100},
+          {title:"Finish Datetime", field:"date", sorter:"string", "width":175, headerWordWrap:true},
+          {title:"Time", field:"time", sorter:"string", "width": 100, headerWordWrap:true},
+          {title:"Game", field:"gamename", sorter:"string", headerFilter:true, headerWordWrap:true},
+          {title:"Map", field:"mapname", sorter:"string", headerFilter:true, headerWordWrap:true},
+          {title:"Skill", field:"skill", sorter:"string", "width": 100, headerSort:false, headerFilter:true, headerWordWrap:true},
+          {title:"Deaths", field:"deaths", sorter:"number", "width": 100, headerWordWrap:true},
+          {title:"Shotgun Start", field:"shotgun_start", sorter:"boolean", formatter:"tickCross", headerWordWrap:true},
           {title:"Completion", field:"completion", sorter:"number", formatter:"progress", formatterParams:{
             color:["{{html_secondary_color}}"],
             },
-            tooltip:function(e, cell, onRendered){return cell.getValue() + "%"}
+            tooltip:function(e, cell, onRendered){return cell.getValue() + "%"}, headerWordWrap:true
           },
         ]
     });
@@ -118,6 +127,7 @@ def homepage_html_render(
             "mapname": record.mapname,
             "skill": skill_str,
             "deaths": record.deaths,
+            "shotgun_start": "true" if record.is_shotgun_start else "false",
             "completion": float(
                 "{:.2f}".format(
                     (
