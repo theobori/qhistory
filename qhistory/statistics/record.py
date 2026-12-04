@@ -30,7 +30,7 @@ class Record(BaseModel):
     timestamp: NonNegativeInt
     engine_name_and_ver: str
     statistics_ver: str
-    is_completed: bool
+    is_finished: bool
     is_automatically_produced: bool
     deaths: NonNegativeInt
     is_shotgun_start: bool
@@ -66,7 +66,7 @@ class Record(BaseModel):
             f"  <engine_name_and_ver>{self.engine_name_and_ver}</engine_name_and_ver>"
         )
         lines.append(f"  <statistics_ver>{self.statistics_ver}</statistics_ver>")
-        lines.append(f"  <is_completed>{self.is_completed}</is_completed>")
+        lines.append(f"  <is_finished>{self.is_finished}</is_finished>")
         lines.append(
             f"  <is_automatically_produced>{self.is_automatically_produced}</is_automatically_produced>"
         )

@@ -92,7 +92,7 @@ def _cli_qhistory() -> None:
     filtered_records = [
         record
         for record in records
-        if record.is_automatically_produced and record.is_completed
+        if record.is_automatically_produced and record.is_finished
     ]
 
     filtered_records.sort(key=lambda r: r.timestamp, reverse=True)
