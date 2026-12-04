@@ -1,15 +1,13 @@
 """qhistory web RSS feed module"""
 
-from typing import List
-
-from qhistory.statistics.record import Record
+from qhistory.statistics.record import Records
 
 
-def rss_create(records: List[Record], title: str, site_url: str) -> str:
+def rss_create(records: Records, title: str, site_url: str) -> str:
     """_summary_
 
     Args:
-        records (List[Record]): _description_
+        records (Records): _description_
         title (str): _description_
         site_url (str): _description_
 

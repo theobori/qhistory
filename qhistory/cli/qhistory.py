@@ -9,7 +9,11 @@ from pathlib import Path
 
 from loguru import logger
 
-from qhistory.statistics import records_from_directory
+from qhistory.statistics import (
+    records_from_directory,
+    get_unfinished_maps,
+    maps_from_directory,
+)
 from qhistory.web import (
     homepage_html_render,
     favicon_base64_write,
@@ -93,6 +97,10 @@ def _cli_qhistory() -> None:
 
     filtered_records.sort(key=lambda r: r.timestamp, reverse=True)
 
+    logger.info("Fetching maps for every game.")
+    maps = maps_from_directory(namespace.source_directory)
+    unfinished_maps = get_unfinished_maps(filtered_records, maps)
+
     logger.info("Copying the demo files.")
     for record in filtered_records:
         demo_source_path = record._demo_path
@@ -111,7 +119,10 @@ def _cli_qhistory() -> None:
 
     logger.info(f"Rendering the homepage template.")
     homepage_html = homepage_html_render(
-        namespace.title, filtered_records, namespace.html_secondary_color
+        namespace.title,
+        filtered_records,
+        unfinished_maps,
+        namespace.html_secondary_color,
     )
     homepage_path = namespace.destination_directory / "index.html"
     logger.info(f"Writing the homepage to '{homepage_path}'.")

@@ -11,6 +11,8 @@ from loguru import logger
 
 from qhistory.statistics.inputs_couters import InputsCounters
 
+type Records = List[Record]
+
 
 class Record(BaseModel):
     """This model represents Quake 1 data produced by my vkQuake fork."""
@@ -99,7 +101,7 @@ def records_from_directory(
     source_directory: Path,
     strict_model_validation: bool = True,
     verbose: bool = False,
-) -> List[Record]:
+) -> Records:
     """_summary_
 
     Args:
@@ -111,10 +113,10 @@ def records_from_directory(
         e: _description_
 
     Returns:
-        List[Record]: _description_
+        Records: _description_
     """
 
-    ans: List[Record] = []
+    records: Records = []
 
     for root, _, files in os.walk(source_directory):
         for filename in files:
@@ -147,9 +149,9 @@ def records_from_directory(
                 record._demo_path = Path(root, record.demoname)
 
                 valid_json_objs_count += 1
-                ans.append(record)
+                records.append(record)
 
             if verbose:
                 logger.info(f"Found {valid_json_objs_count} valid JSON objects.")
 
-    return ans
+    return records
