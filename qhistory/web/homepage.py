@@ -21,8 +21,8 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
     <script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.6.1/dist/js/tabulator.min.js"></script>
     <style>
         @font-face {
-          font-family: 'q1';
-          src: url('q1.ttf') format('truetype');
+          font-family: "q1";
+          src: url("q1.ttf") format("truetype");
         }
 
         body {
@@ -89,9 +89,18 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
           }, headerSort:false},
           {title:"Finish Datetime", field:"date", sorter:"string", "width":175, headerWordWrap:true},
           {title:"Time", field:"time", sorter:"string", "width": 100, headerWordWrap:true},
-          {title:"Game", field:"gamename", sorter:"string", headerFilter:true, headerWordWrap:true},
-          {title:"Map", field:"mapname", sorter:"string", headerFilter:true, headerWordWrap:true},
-          {title:"Skill", field:"skill", sorter:"string", "width": 100, headerSort:false, headerFilter:true, headerWordWrap:true},
+          {title:"Game", field:"gamename", sorter:"string", headerFilter: "list", headerWordWrap:true, headerFilterParams: {
+            valuesLookup: "active",
+            multiselect: false,
+          }},
+          {title:"Map", field:"mapname", sorter:"string", headerFilter: "list", headerWordWrap:true, headerFilterParams: {
+            valuesLookup: "active",
+            multiselect: false,
+          }},
+          {title:"Skill", field:"skill", sorter:"string", "width": 100, headerSort:false, headerFilter:"list", headerWordWrap:true, headerFilterParams: {
+            valuesLookup: "active",
+            multiselect: false,
+          }},
           {title:"Deaths", field:"deaths", sorter:"number", "width": 100, headerWordWrap:true},
           {title:"Shotgun Start", field:"shotgun_start", sorter:"boolean", formatter:"tickCross", headerWordWrap:true},
           {title:"Completion", field:"completion", sorter:"number", formatter:"progress", formatterParams:{
@@ -117,8 +126,14 @@ HOMEPAGE_HTML_TEMPLATE = """<!DOCTYPE html>
               tooltip:true,
             },
             columns: [
-              {title:"Game", field:"gamename", sorter:"string", headerFilter:true, headerWordWrap:true},
-              {title:"Map", field:"mapname", sorter:"string", headerFilter:true, headerWordWrap:true},
+              {title:"Game", field:"gamename", sorter:"string", headerFilter:"list", headerWordWrap:true, headerFilterParams: {
+                valuesLookup: "active",
+                multiselect: false,
+              }},
+              {title:"Map", field:"mapname", sorter:"string", headerFilter:"list", headerWordWrap:true, headerFilterParams: {
+                valuesLookup: "active",
+                multiselect: false,
+              }},
             ]
         });
   </script>
